@@ -221,7 +221,9 @@ def sanitize_output():
     if not isinstance(data, dict):
         return result(False, "INVALID_SCHEMA")
 
-    if set(data.keys()) != {"channel", "output"}:
+    required = {"channel", "output"}
+
+    if not required.issubset(data):
         return result(False, "INVALID_SCHEMA")
 
     channel = data.get("channel")
